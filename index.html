@@ -83,6 +83,9 @@ h1{font-size:clamp(20px,3.4vw,24px);line-height:1.2;margin:0}
 .avatar{width:68px;height:68px;border-radius:50%;background:#fff;color:var(--rot);border:1px solid var(--linie);display:grid;place-items:center;font-weight:700;font-size:26px}
 .person b{display:block;font-size:15px;font-weight:600}
 .person small{font-size:12px}
+.tel-zeile{display:flex;align-items:center;gap:6px;margin-top:2px}
+.tel-zeile a{text-decoration:none;font-weight:600}
+.tel-zeile a:hover{text-decoration:underline}
 .kontakt-btn{flex:1;min-width:220px;max-width:285px;text-align:center;background:#ee0000;color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:16px;border-radius:999px}
 .kontakt-btn:hover{background:var(--rot-dunkel)}
 
@@ -108,13 +111,46 @@ ul.haken li::before{content:"";position:absolute;left:4px;top:.42em;width:7px;he
 .seitenleiste{position:fixed;right:0;top:110px;background:#ee0000;border-radius:8px 0 0 8px;padding:8px 0;z-index:20;display:flex;flex-direction:column}
 .seitenleiste a{width:44px;height:40px;display:grid;place-items:center}
 .seitenleiste a:hover{background:rgba(0,0,0,.18)}
-.berater{position:fixed;right:14px;bottom:14px;width:70px;height:70px;border-radius:50%;background:linear-gradient(#7fc4ea,#4aa3d8);border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.35);z-index:20;display:grid;place-items:center;text-decoration:none}
+.berater{position:fixed;right:14px;bottom:14px;width:70px;height:70px;border-radius:50%;background:linear-gradient(#7fc4ea,#4aa3d8);border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.35);z-index:101;display:grid;place-items:center;text-decoration:none;transition:bottom .22s ease}
+/* Großes Chatfenster rechts unten; das Chat-Icon sitzt beim Öffnen direkt darüber */
+.chat-popup{position:fixed;right:14px;bottom:14px;width:min(520px,calc(100vw - 28px));height:min(620px,72vh);z-index:100;background:transparent;display:flex;align-items:stretch}
+.chat-popup[hidden]{display:none}
+.chat-popup .chat-dialog{width:100%;height:100%;max-height:100%;min-height:0;padding:30px 26px;overflow:hidden}
+.chat-popup .chat-log{flex:1;min-height:120px;height:auto}
+body.chat-active .berater{bottom:calc(14px + min(620px,72vh) + 12px)}
+@media(max-width:500px){.chat-popup{width:calc(100vw - 20px);right:10px;height:min(560px,68vh)}.chat-popup .chat-dialog{padding:24px 18px}body.chat-active .berater{bottom:calc(14px + min(560px,68vh) + 12px)}}
 @media(max-width:700px){.karte{margin:0;border-radius:0;border-left:0;border-right:0}.galerie{height:200px;grid-template-columns:1fr 1fr;grid-template-rows:2fr 1fr}.galerie div:first-child{grid-column:span 2;grid-row:auto}.galerie div:nth-child(n+4){display:none}.anbieter,.inhalt{padding-left:10px;padding-right:10px}.eck{gap:28px}}
 
+
+/* E-Mail- und Chat-Popup */
+.mail-popup[hidden],.chat-popup[hidden]{display:none}
+.mail-popup{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.58)}
+.mail-dialog,.chat-dialog{position:relative;width:min(100%,520px);max-height:90vh;overflow:auto;background:var(--bg);color:var(--text);padding:30px;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.mail-dialog h2,.chat-dialog h2{margin:0 40px 8px 0;font-size:25px}
+.mail-dialog p,.chat-dialog p{color:var(--grau);margin:0 0 20px}
+.mail-dialog label{display:block;font-weight:600;margin:12px 0 5px}
+.mail-dialog input,.mail-dialog textarea{width:100%;padding:11px;border:1px solid var(--linie);border-radius:5px;background:var(--bg);color:var(--text);font:inherit}
+.mail-dialog textarea{min-height:120px;resize:vertical}
+.mail-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap}
+.mail-actions button{border:0;border-radius:5px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer}
+.mail-close,.chat-close{background:transparent;color:var(--text);border:0;font-size:28px;position:absolute;right:18px;top:12px;cursor:pointer}
+.mail-cancel{background:var(--flaeche);color:var(--text)}
+.mail-send{background:#ee0000;color:#fff}
+.chat-dialog{position:relative;max-height:85vh;display:flex;flex-direction:column;}
+.chat-close{color:var(--text);border:0;font-size:28px;position:absolute;right:18px;top:12px;cursor:pointer}
+.chat-log{height:300px;overflow:auto;padding:14px;background:var(--flaeche);border:1px solid var(--linie);border-radius:7px;margin:8px 0 14px;display:flex;flex-direction:column;gap:10px}
+.chat-message{max-width:85%;padding:10px 13px;border-radius:12px;line-height:1.4;font-size:14px}
+.chat-message.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--linie)}
+.chat-message.user{align-self:flex-end;background:#ee0000;color:#fff}
+.chat-form{display:flex;gap:8px}
+.chat-form input{flex:1;min-width:0;padding:12px;border:1px solid var(--linie);border-radius:5px;background:var(--bg);color:var(--text);font:inherit}
+.chat-form button{border:0;border-radius:5px;padding:0 18px;background:#ee0000;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:500px){.mail-dialog,.chat-dialog{padding:24px 18px}.chat-log{height:260px}}
+
 /* Teaser + Footer */
-.teaser{background:var(--flaeche);padding:40px 0}
+.teaser{background:var(--seite);padding:40px 0}
 .teaser .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.teaser a{background:var(--karte);padding:22px;border-radius:4px;text-decoration:none;border-bottom:4px solid var(--rot);display:block}
+.teaser a{background:var(--karte);padding:22px;border-radius:4px;text-decoration:none;border:1px solid var(--linie);border-bottom:4px solid var(--rot);display:block}
 .teaser a:hover{box-shadow:0 4px 14px rgba(0,0,0,.15)}
 .teaser h3{margin:0 0 6px}
 .teaser p{margin:0 0 10px;color:var(--grau);font-size:15px}
@@ -140,9 +176,9 @@ footer a:hover{color:#fff;text-decoration:underline}
     </div>
   </div></div>
   <div class="zeile"><div class="wrap">
-    <a class="logo" href="#" aria-label="Sparkasse Mainfranken Würzburg – Startseite">
+    <a class="logo" href="#" aria-label="Sparkasse – Startseite">
       <svg width="24" height="34" viewBox="0 0 24 34" aria-hidden="true"><circle cx="12" cy="4.500" r="4" fill="#fff"/><rect y="10" width="24" height="23" rx="4" fill="#fff"/><rect x="8" y="16" width="17" height="2.600" fill="#ee0000"/><rect x="-1" y="24" width="16" height="2.600" fill="#ee0000"/></svg>
-      <span>Sparkasse<br>Mainfranken Würzburg</span>
+      <span>Sparkasse</span>
     </a>
     <nav class="haupt" aria-label="Hauptnavigation">
       <a href="#">Produkte</a><a href="#">Beratungsangebote</a><a href="#" aria-current="page">Immobilien</a><a href="#">Karriere</a><a href="#">Service-Center</a>
@@ -184,7 +220,7 @@ footer a:hover{color:#fff;text-decoration:underline}
   </div>
 
   <div class="anbieter">
-    <div class="person"><div class="avatar">M</div><div><b>Frau Maklerin</b><small>Sparkassen-Immobilien</small></div></div>
+    <div class="person"><div class="avatar">M</div><div><b>Frau Maklerin</b><small class="tel-zeile"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span>Telefonnummer auf Anfrage</span></small></div></div>
     <a class="kontakt-btn" href="#">Anbieter kontaktieren</a>
   </div>
 
@@ -200,37 +236,24 @@ footer a:hover{color:#fff;text-decoration:underline}
       <tr><th>Denkmalschutz</th><td>Nein, nein</td></tr>
     </table>
 
-    <h2>Ausstattung</h2>
-    <ul class="haken">
-      <li>Eigener Seezugang mit Badehaus</li>
-      <li>Garten mit altem Baumbestand</li>
-      <li>Bunte Glasfenster</li>
-      <li>Vögelchenzimmer mit Schrank und Geheimtür</li>
-      <li>Besenkammer mit Tür zum Garten Eden</li>
-      <li>Treppe mit eigener Akustik (2., 15. und vorletzte Stufe)</li>
-      <li>Klinken mit metallenem Seufzen</li>
-      <li>Originales Luftschutzgitter (Mannesmann)</li>
-      <li>Dielen zum Bohnern</li>
-      <li>Wasser aus dem See in Eimerreichweite</li>
-    </ul>
-
+  
     <h2>Rechtliche Lage</h2>
-    <p>Das Haus ist mit der Enteignung in die Hände einer bekannten Schriftstellerin gekommen. Nach ihrem Tot wurde dieses weiterhin gepflegt von ihrer Familie, welche verschieden über das Haus denken. Nachdem aber nie ein Kaufvertrag über das Haus geschlossen wurde, hat das Gericht nach einem langen Prozess der Familie der Schriftstellerin das Haus entzogen. Nun liegt das Haus im besitz der Erben des ursprünglichen Besitzers. Diese aber sind bereit ihr eigentum an interessierte Investoren zu verkaufen. Es gab zuvor einen Investor, der bereits mit den umbauarbeiten begonnen hatte, aber nachdem sich der Vertrag zwischen diesem und den Erben als unsicher herausstellte, beendete der Investor ihr Verhältnis. </p>
+    <p>Das Haus ist mit der Enteignung in die Hände einer bekannten Schriftstellerin gekommen. Nach ihrem Tod wurde dieses weiterhin gepflegt von ihrer Familie, welche verschieden über das Haus denken. Nachdem aber nie ein Kaufvertrag über das Haus geschlossen wurde, hat das Gericht nach einem langen Prozess der Familie der Schriftstellerin das Haus entzogen. Nun liegt das Haus im Besitz der Erben des ursprünglichen Besitzers. Diese aber sind bereit ihr Eigentum an interessierte Investoren zu verkaufen. Es gab zuvor einen Investor, der bereits mit den Umbauarbeiten begonnen hatte, aber nachdem sich der Vertrag zwischen diesem und den Erben als unsicher herausstellte, beendete der Investor ihr Verhältnis. </p>
 
     <h2>Zur Vorbesitzerin</h2>
-    <p>Der Rechtsstreit wurde hauptsächlich von der Enkelin der Schriftstellerin fortgeführt. Ihr Vater hat keine persönliche Beziehung zum Haus hergestellt, aber seine Tochter schon. Trotz des Rechtsstreit ist sie ausgezogen und hat die Mängel des Hauses begutachtet. Es gab Anwohner, die von einen Möglichen Hausfriedensbruch berichtet haben, aber diesen haben wir bisher nicht bestätigen können.</p>
+    <p>Der Rechtsstreit wurde hauptsächlich von der Enkelin der Schriftstellerin fortgeführt. Ihr Vater hat keine persönliche Beziehung zum Haus hergestellt, aber seine Tochter schon. Trotz des Rechtsstreits ist sie ausgezogen und hat die Mängel des Hauses begutachtet. Es gab Anwohner, die von einem möglichen Hausfriedensbruch berichtet haben, aber diesen haben wir bisher nicht bestätigen können.</p>
 
 
     <h2>Mitarbeiter</h2>
-    <p>Ursprünglich gehörte zu dem Grundstück ein Gärtner. Noch am Anfang des Winters wurde er noch von den Unterpächtern gesehen, aber seit dem die ehemalige Hausherrin zurückkehrte, gilt er als verschollen. Man könnte meinen, das er mit dem Verlusst des Hauses selber verloren gien.</p>
-    <p>Gemeldet wurde, das er sich angeblich von Schnee ernährte, was ihn immer brüchiger und kranker machte. Genauso ergieng es dem Haus, da dieses immer mehr Schimmelbefall erlitt.</p> 
-    <p>Der Tag an dem das Haus für die Investoren geräumt wurde, ist der Gärtner verschwunden, ähnlich wie das letzte Leben aus dem Haus verschwand</p>
-    <p>Das Zimmer vom Gärtner ist außerdem nicht ausgeräumt. Vor Ort wird behauptet er hat sich im Zimmer aufgelößt, doch bevor die Behörden eine Flucht ausschließen können bleibt diese Möglichkeit ausgeschlossen. Unsere Maklerin vergleicht sein Auflösen mit dem Auflösen der Bausubstanz des Hauses, da dieses mitlerweile Marode und beinahe als Einsturzgefährdet einzustufen ist. </p>
+    <p>Ursprünglich gehörte zu dem Grundstück ein Gärtner. Noch am Anfang des Winters wurde er noch von den Unterpächtern gesehen, aber seitdem die ehemalige Hausherrin zurückkehrte, gilt er als verschollen. Man könnte meinen, dass er mit dem Verlust des Hauses selbst verloren ging.</p>
+    <p>Gemeldet wurde, dass er sich angeblich von Schnee ernährte, was ihn immer brüchiger und kranker machte. Genauso erging es dem Haus, da dieses immer mehr Schimmelbefall erlitt.</p> 
+    <p>Der Tag, an dem das Haus für die Investoren geräumt wurde, ist der Gärtner verschwunden, ähnlich wie das letzte Leben aus dem Haus verschwand</p>
+    <p>Das Zimmer vom Gärtner ist außerdem nicht ausgeräumt. Vor Ort wird behauptet, er habe sich im Zimmer aufgelöst, doch bevor die Behörden eine Flucht ausschließen können, bleibt diese Möglichkeit ausgeschlossen. Unsere Maklerin vergleicht sein Auflösen mit dem Auflösen der Bausubstanz des Hauses, da dieses mittlerweile marode und beinahe als einsturzgefährdet einzustufen ist. </p>
    
 
-    <div class="hinweis-box"><b>Hinweis zur Hausabgabe:</b> Die Atmosphäre des Kapitels war durchdrungen von Kalter Sprache. Zu Beginn fand sich ein Abschnitt, der durch unzusammenhängender Sprache dem Leser nicht nur kontext sondern auch das gefühl einse solchen verwirrenden Rechtsstreites geben. Als es Aufgeklährt wurde, dass das Haus nicht mehr im der Enkelin der Schriftstellerin gehören wird, füllt sich der Rest des Abschnittes mit Langen Beschreibungen des Hauses. Es ist nicht besonders interessant geschrieben sonder mit der Absicht, dass durch die Sprache der Leser den selben Zustand erleben soll wie es die unberechtigte Eigenbesitzerin erlebt. </div>
+    <div class="hinweis-box"><b>Hinweis zur Hausabgabe:</b> Die Atmosphäre des Kapitels war durchdrungen von kalter Sprache. Zu Beginn fand sich ein Abschnitt, der durch unzusammenhängende Sprache dem Leser nicht nur Kontext sondern auch das Gefühl eines solchen verwirrenden Rechtsstreites geben. Als es Aufgeklärt wurde, dass das Haus nicht mehr der Enkelin der Schriftstellerin gehören wird, füllt sich der Rest des Abschnittes mit langen Beschreibungen des Hauses. Es ist nicht besonders interessant geschrieben, sondern mit der Absicht, dass durch die Sprache der Leser den selben Zustand erleben soll wie es die unberechtigte Eigenbesitzerin erlebt. </div>
 
-    <a class="weiter-link" href="Analyse.html">Weitere Informationen
+    <a class="weiter-link" href="Analyse.html">Weiter zur nächsten Seite
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
   </div>
@@ -238,27 +261,119 @@ footer a:hover{color:#fff;text-decoration:underline}
 </main>
 
 <nav class="seitenleiste" aria-label="Kontakt">
-  <a href="tel:09313820" aria-label="Anrufen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></a>
+  <a href="#" aria-label="Anrufen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></a>
   <a href="#" aria-label="Rückruf"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 10-3 6.200L21 20l-1.500-4A8 8 0 0020 12z"/></svg></a>
-  <a href="#" aria-label="E-Mail"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+  <a href="#mail-popup" class="mail-open" aria-label="E-Mail" aria-haspopup="dialog" aria-controls="mail-popup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
 </nav>
-<a class="berater" href="#" aria-label="Virtueller Berater"><svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="19" r="9" fill="#f4c9a8"/><path d="M14 19c0-8 5-12 10-12s10 4 10 12c-2-5-6-7-10-7s-8 2-10 7z" fill="#a8452a"/><path d="M8 46c1-10 8-14 16-14s15 4 16 14z" fill="#fff"/></svg></a>
+<a class="berater chat-open" href="#chat-popup" aria-label="Virtueller Berater" aria-haspopup="dialog" aria-controls="chat-popup"><svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="19" r="9" fill="#f4c9a8"/><path d="M14 19c0-8 5-12 10-12s10 4 10 12c-2-5-6-7-10-7s-8 2-10 7z" fill="#a8452a"/><path d="M8 46c1-10 8-14 16-14s15 4 16 14z" fill="#fff"/></svg></a>
 
 <div class="teaser"><div class="wrap">
   <a href="#"><h3>Baufinanzierung</h3><p>Ein Haus am See ist ein großer Plan. Wir finanzieren ihn sicher, persönlich oder digital.</p><em>Mehr erfahren</em></a>
   <a href="#"><h3>Modernisierung</h3><p>Dach, Schwamm und Türen: Mit dem Modernisierungskredit bringen Sie das Haus wieder in Form.</p><em>Mehr erfahren</em></a>
   <a href="#"><h3>Immobilie bewerten</h3><p>Was ist ein Haus mit Geschichte wert? Ermitteln Sie es mit dem Immobilienpreisfinder.</p><em>Jetzt bewerten</em></a>
 </div>
-<div class="wrap"><p class="hinweis"><b>Achtung! Ein Kredit kostet Geld.</b> Fiktives Exposé nach Jenny Erpenbeck, „Heimsuchung“ (Kapitel „Die unberechtigte Eigenbesitzerin“ und „Der Gärtner“). Kein reales Angebot.</p></div></div>
+<div class="wrap"><p class="hinweis"><b>Achtung! </b> Fiktives Exposé nach Jenny Erpenbeck, „Heimsuchung“ (Kapitel „Die unberechtigte Eigenbesitzerin“ und „Der Gärtner“). Kein reales Angebot.</p></div></div>
 
 <footer>
   <div class="wrap">
-    <div><h4>Immobilie</h4><a href="#">Immobilien in Würzburg</a><a href="#">Immobilien in Kitzingen</a><a href="#">Neubau-Angebote</a></div>
+    <div><h4>Immobilie</h4><a href="#">Immobilienangebote</a><a href="#">Weitere Immobilienangebote</a><a href="#">Neubau-Angebote</a></div>
     <div><h4>Kaufen und Verkaufen</h4><a href="#">Immobilie kaufen</a><a href="#">Immobilie verkaufen</a><a href="#">Vermieten und Mieten</a></div>
-    <div><h4>Kontakt</h4><a href="#">Service-Telefon 0931 382-0</a><a href="#">Termin vereinbaren</a><a href="#">Filiale finden</a></div>
+    <div><h4>Kontakt</h4><a href="#">Service-Telefon</a><a href="#">Termin vereinbaren</a><a href="#">Filiale finden</a></div>
   </div>
   <div class="wrap unten"><a href="#">AGB</a><a href="#">Datenschutz</a><a href="#">Impressum</a><a href="#">Barrierefreiheit</a></div>
 </footer>
+
+
+<div class="mail-popup" id="mail-popup" hidden>
+  <section class="mail-dialog" role="dialog" aria-modal="true" aria-labelledby="mail-title">
+    <button class="mail-close" type="button" aria-label="Fenster schließen">&times;</button>
+    <h2 id="mail-title">Schreiben Sie uns</h2>
+    <p>Haben Sie Fragen zur Immobilie? Verfassen Sie hier Ihre Nachricht.</p>
+    <form id="mail-form">
+      <label for="mail-name">Name</label>
+      <input id="mail-name" name="name" autocomplete="name" required>
+      <label for="mail-address">Ihre E-Mail-Adresse</label>
+      <input id="mail-address" name="email" type="email" autocomplete="email" required>
+      <label for="mail-subject">Betreff</label>
+      <input id="mail-subject" name="subject" value="Anfrage zur Immobilie">
+      <label for="mail-message">Nachricht</label>
+      <textarea id="mail-message" name="message" required></textarea>
+      <div class="mail-actions">
+        <button class="mail-cancel" type="button">Abbrechen</button>
+        <button class="mail-send" type="submit">E-Mail vorbereiten</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<div class="chat-popup" id="chat-popup" hidden>
+  <section class="mail-dialog chat-dialog" role="dialog" aria-modal="true" aria-labelledby="chat-title">
+    <button class="chat-close" type="button" aria-label="Chat schließen">&times;</button>
+    <h2 id="chat-title">Virtueller Assistent</h2>
+    <p>Stellen Sie eine Frage zur Immobilie oder zum Exposé.</p>
+    <div class="chat-log" id="chat-log" role="log" aria-live="polite">
+      <div class="chat-message bot">Es gibt verschiedene Arten, wie man sich mit einem Haus identifizieren kann, und für jeden bedeutet Heimat etwas anderes. Wie man gut an der ehemaligen Besitzerin erkennen konnte, ist man zwar emotional, aber nicht unbedingt rechtlich an das Haus gebunden. Man kann gut erkennen, dass es schwerfallen kann, nicht berechtigt dazu zu sein, auf sein eigenes Eigentum in Form von Erinnerungen zuzugreifen.</div>
+      <div class="chat-message bot">Andere können leichter mit dem Verlust umgehen: Zum Beispiel können Außenstehende wie der Ehemann der ehemaligen Eigentümerin nicht die emotionale Last nachvollziehen, die auf Personen in dieser Situation lastet, und sie nicht begreifen. Ihr Vater hingegen wohnte zwar lange in diesem Haus, aber aufgrund früherer Erfahrungen in Russland hatte er nie das Gefühl, sich irgendwo zu Hause zu fühlen.</div>
+      <div class="chat-message bot">Falls Sie sich fragen, was Sie mit Heimat verbinden, stehe ich Ihnen zur Verfügung, um Fragen zu beantworten.</div>
+    </div>
+    <form class="chat-form" id="chat-form">
+      <input id="chat-input" type="text" placeholder="Nachricht eingeben …" aria-label="Ihre Nachricht" autocomplete="off" required>
+      <button type="submit">Senden</button>
+    </form>
+  </section>
+</div>
+<script>
+(() => {
+  const popup = document.getElementById('mail-popup');
+  const openButton = document.querySelector('.mail-open');
+  const closeButtons = popup.querySelectorAll('.mail-close, .mail-cancel');
+  const form = document.getElementById('mail-form');
+  const chatPopup = document.getElementById('chat-popup');
+  const chatOpen = document.querySelector('.chat-open');
+  const chatInput = document.getElementById('chat-input');
+  const chatLog = document.getElementById('chat-log');
+  const chatForm = document.getElementById('chat-form');
+  const close = () => { popup.hidden = true; openButton.focus(); };
+  const closeChat = () => { chatPopup.hidden = true; document.body.classList.remove('chat-active'); chatOpen.focus(); };
+  chatOpen.addEventListener('click', event => {
+    event.preventDefault(); chatPopup.hidden = false; document.body.classList.add('chat-active'); chatInput.focus();
+  });
+  chatPopup.querySelector('.chat-close').addEventListener('click', closeChat);
+  chatPopup.addEventListener('click', event => { if (event.target === chatPopup) closeChat(); });
+  chatForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const message = chatInput.value.trim();
+    if (!message) return;
+    const addMessage = (text, type) => {
+      const item = document.createElement('div');
+      item.className = `chat-message ${type}`;
+      item.textContent = text;
+      chatLog.appendChild(item);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    };
+    addMessage(message, 'user');
+    chatInput.value = '';
+    const lower = message.toLowerCase();
+    let answer = 'Danke für Ihre Nachricht. Dieser Beispiel-Chat ist noch nicht mit einem echten Kundenservice verbunden. Bitte nutzen Sie für eine verbindliche Auskunft das E-Mail-Kontaktformular.';
+    if (lower.includes('preis') || lower.includes('kosten')) answer = 'Im Exposé sind keine verbindlichen Preisangaben hinterlegt. Bitte fragen Sie über das E-Mail-Kontaktformular nach.';
+    else if (lower.includes('termin') || lower.includes('besichtigung')) answer = 'Für einen Besichtigungstermin senden Sie bitte eine Anfrage über das E-Mail-Kontaktformular.';
+    else if (lower.includes('lage') || lower.includes('see') || lower.includes('immobilie')) answer = 'Sie interessieren sich für die Immobilie im Exposé. Welche konkreten Informationen möchten Sie dazu erfahren?';
+    window.setTimeout(() => addMessage(answer, 'bot'), 250);
+  });
+  openButton.addEventListener('click', event => {
+    event.preventDefault(); popup.hidden = false; document.getElementById('mail-name').focus();
+  });
+  closeButtons.forEach(button => button.addEventListener('click', close));
+  popup.addEventListener('click', event => { if (event.target === popup) close(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !popup.hidden) close(); if (event.key === 'Escape' && !chatPopup.hidden) closeChat(); });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const body = `Name: ${data.get('name')}\nE-Mail: ${data.get('email')}\n\n${data.get('message')}`;
+    window.location.href = `mailto:?subject=${encodeURIComponent(data.get('subject'))}&body=${encodeURIComponent(body)}`;
+  });
+})();
+</script>
 
 </body>
 </html>
